@@ -28,14 +28,14 @@
 
 ## 踏階計數面板（遊戲抽屜＋dashboard.html）
 
-原 T11 HX711 踏階計數：ESP32 左右兩組 HX711 荷重元（秤重感測模組）踏板偵測踏階、計數並量測間隔秒數（反應時間），OLED 即時顯示，每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；遊戲頁選單抽屜與 `dashboard.html` 共用 `js/step-counter.js` 同一面板訂閱顯示，含模擬四肢（左手/右手/左腳/右腳）演示（收到真實 MQTT 後自動切回真實資料，真實資料無肢體欄位）。注意韌體預設 Broker 為區網 IP，改為 `broker.emqx.io` 重新上傳後儀表板才收得到。
+硬體實機：四肢各一塊雷射切割木質踏板（貓掌圖案，刻 IPITEx 2027），踏板內為鋁合金荷重元＋HX711 秤重感測模組（荷重元四線 E+/E-/A+/A- 接 HX711，模組 DT/SCK 接 ESP32 GPIO）量測力道；中央 ESP32 控制器（18650 3.7V 2600mAh 供電、電源開關、四路 LED 指示）彙整四路訊號，經 MQTT 上傳。踏階計數由 ESP32 依踏板施力偵測踏階、計數並量測間隔秒數（反應時間），OLED 即時顯示，每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；遊戲頁選單抽屜與 `dashboard.html` 共用 `js/step-counter.js` 同一面板訂閱顯示，含模擬四肢（左手/右手/左腳/右腳）演示（收到真實 MQTT 後自動切回真實資料，真實資料無肢體欄位）。注意韌體預設 Broker 為區網 IP，改為 `broker.emqx.io` 重新上傳後儀表板才收得到。
 
 ### 硬體接線（HX711 荷重元踏板）
 
 | 零件 | 接到 ESP32 |
 | --- | --- |
-| HX711 左踏板 DOUT/SCK | 接 ESP32 GPIO（依實際接線） |
-| HX711 右踏板 DOUT/SCK | 接 ESP32 GPIO（依實際接線） |
+| HX711（四塊踏板各一）DT/SCK | 接 ESP32 GPIO（依實際接線） |
+| 荷重元四線 E+/E-/A+/A- | 接 HX711 模組 |
 | OLED SSD1306 SCL / SDA | GPIO22 / GPIO21（3.3V） |
 
 完整零件清單、接線步驟、閾值校正與測試方法見 [`docs/程式及步驟.md`](docs/程式及步驟.md)。
