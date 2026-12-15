@@ -1,0 +1,17 @@
+{
+  "name": "Muscle Training Game · IPITEx 2027",
+  "short_name": "Muscle Game",
+  "description": "Seated game-based strength training for both hands and both feet, ESP32 + EMQX MQTT",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B1F3B",
+  "theme_color": "#1B1F3B",
+  "icons": [
+    { "src": "game/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "game/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "game/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
