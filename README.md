@@ -119,9 +119,7 @@ const int   TH_R = 2000;   // 右踏板壓力閾值
 
 ## 踏階復健遊戲（Muscle Training Game 整合）
 
-`game/` 為程達隆老師的 Muscle Training Game 網頁版整合：四肢（左/右手、左/右腳）力感測爬階遊戲，含 Light/Medium/Heavy Force 模式、30 秒挑戰、Demo pads（無硬體可玩，鍵盤 A S Z X）、計時與最近 10 次成績（localStorage `limbFitHistory_v2`）。
+`game/` 為 Muscle Training Game 網頁版：四肢（左/右手、左/右腳）力感測爬階遊戲，含 Light/Medium/Heavy Force 模式、30 秒挑戰、Demo pads（無硬體可玩，鍵盤 A S Z X）、計時與最近 10 次成績（localStorage `limbFitHistory_v2`）。
 
 - 線上遊玩：https://tsengmo.github.io/t11-step-rehab-game/game/
 - 感測介面：MQTT `wss://broker.emqx.io:8084/mqtt`，topic `DL/limbfit/event`（如 `LH1`、`RF3`）、`DL/limbfit/force`、`DL/limbfit/status`、`DL/limbfit/cmd`（與 C 組 `firmware/ESP32_LimbFit.ino` 對應；與本 repo `t11/step` 踏階計數介面不同）。
-- **出處**：原作程達隆老師 [DL-Cheng/moon](https://github.com/DL-Cheng/moon)（原始網站 https://dl-cheng.github.io/moon/ ），遊戲程式與美術為原作者作品，本 repo 僅整合展示並保留出處標示。原 repo 未附 LICENSE，公開再散布前建議先取得老師同意。
-- 整合差異：圖片資產暫引用原作網站、MQTT 函式庫改用 unpkg CDN、頁面底部加出處標示列；其餘程式未改。

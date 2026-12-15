@@ -10,16 +10,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Muscle Game">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://dl-cheng.github.io/moon/icons/icon-192.png">
-<link rel="apple-touch-icon" href="https://dl-cheng.github.io/moon/icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 </head>
 <body>
-<!-- 原作：程達隆老師 Muscle Training Game（DL-Cheng/moon, https://github.com/DL-Cheng/moon），經整合至 T11 踏階復健遊戲展示；遊戲程式與美術為原作者作品。 -->
-<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(20,24,48,.88);color:#fff;font:12px/1.5 sans-serif;text-align:center;padding:4px 8px">原作：程達隆老師 Muscle Training Game · <a href="https://github.com/DL-Cheng/moon" target="_blank" rel="noopener" style="color:#ffd166">DL-Cheng/moon</a> · <a href="https://dl-cheng.github.io/moon/" target="_blank" rel="noopener" style="color:#ffd166">原始網站</a> · 整合至 T11 踏階復健遊戲</div>
 
 <!-- The whole game scene lives in #scaleRoot and is scaled to fill the screen -->
 <div id="scaleRoot">
@@ -78,7 +76,7 @@
       <p class="intro-tag">An ESP32-based platform using force sensors and game-based visual and audio feedback for fitness and rehabilitation.</p>
       <div class="intro-hero" aria-hidden="true">
         <div class="hero-step hs1"></div><div class="hero-step hs2"></div><div class="hero-step hs3"></div>
-        <img class="hero-char" id="heroChar" src="https://dl-cheng.github.io/moon/assets/stand.png" alt="" draggable="false">
+        <img class="hero-char" id="heroChar" src="assets/stand.png" alt="" draggable="false">
         <div class="hero-limb hl-lh cue-L" id="hlLH"></div>
         <div class="hero-limb hl-rh cue-R" id="hlRH"></div>
         <div class="hero-limb hl-lf cue-L" id="hlLF"></div>
