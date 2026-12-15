@@ -156,8 +156,9 @@
   </div>
 
   <div class="card">
-    <h3>T11 Step Dashboard</h3>
-    <p class="note">FSR step-count / reaction-time dashboard (MQTT topic <b>t11/step</b>): <a href="dashboard.html">open dashboard.html</a></p>
+    <h3>踏階計數（T11 Step Counter）</h3>
+    <div id="stepCounterMount"></div>
+    <p class="note">FSR 踏階計數與反應時間（MQTT topic <b>t11/step</b>）；獨立頁：<a href="dashboard.html">dashboard.html</a></p>
   </div>
 
   <div class="card">
@@ -206,6 +207,8 @@
 <script src="js/audio.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/game.js"></script>
+<script src="js/step-counter.js"></script>
+<script>StepCounter.mount(document.getElementById("stepCounterMount"));</script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -1,6 +1,6 @@
 # T11 踏階復健遊戲（Muscle Training Game）
 
-教育部 115 智慧雨林產業創生人才育成計畫 Capstone 專題 T11。本 repo 以 **Muscle Training Game** 為主：ESP32 四肢（左/右手、左/右腳）力感測爬階遊戲，坐姿施力即可訓練，含視覺與音效回饋，適用於健身與復健。另保留 FSR 踏階計數儀表板與韌體。
+教育部 115 智慧雨林產業創生人才育成計畫 Capstone 專題 T11。本 repo 以 **Muscle Training Game** 為主：ESP32 四肢（左/右手、左/右腳）力感測爬階遊戲，坐姿施力即可訓練，含視覺與音效回饋，適用於健身與復健。FSR 踏階計數面板已整合進遊戲選單抽屜（總次數／反應間隔／換算節奏／左右腳示意／模擬演示），另保留獨立儀表板頁與韌體。
 
 ## 線上遊玩
 
@@ -26,9 +26,9 @@
 - Topic：`DL/limbfit/event`（事件如 `LH1`、`RF3`＝肢體×力道等級）、`DL/limbfit/force`、`DL/limbfit/status`、`DL/limbfit/cmd`（如感測器歸零）。
 - 對應硬體韌體見 C 組 repo `firmware/ESP32_LimbFit.ino`（四通道力感測主機）。
 
-## 踏階計數儀表板（dashboard.html）
+## 踏階計數面板（遊戲抽屜＋dashboard.html）
 
-原 T11 FSR 踏階計數：ESP32 左右兩片 FSR 踏板偵測踏階、計數並量測間隔秒數（反應時間），OLED 即時顯示，每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；`dashboard.html` 訂閱顯示，含模擬模式。注意韌體預設 Broker 為區網 IP，改為 `broker.emqx.io` 重新上傳後儀表板才收得到。
+原 T11 FSR 踏階計數：ESP32 左右兩片 FSR 踏板偵測踏階、計數並量測間隔秒數（反應時間），OLED 即時顯示，每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；遊戲頁選單抽屜與 `dashboard.html` 共用 `js/step-counter.js` 同一面板訂閱顯示，含模擬左/右腳演示（收到真實 MQTT 後自動切回真實資料，真實資料無左右腳欄位）。注意韌體預設 Broker 為區網 IP，改為 `broker.emqx.io` 重新上傳後儀表板才收得到。
 
 ### 硬體接線（FSR 踏板）
 
@@ -45,7 +45,8 @@
 | 路徑 | 說明 |
 | --- | --- |
 | `index.html` + `css/` `js/` `assets/` `icons/` `manifest.webmanifest` `sw.js` | Muscle Training Game 本體（PWA，可離線開啟，MQTT 需網路） |
-| `dashboard.html` | FSR 踏階計數/反應時間儀表板（即時＋模擬） |
+| `dashboard.html` | FSR 踏階計數/反應時間獨立頁（即時＋模擬，與遊戲抽屜共用面板） |
+| `js/step-counter.js` | 踏階計數面板共用邏輯（MQTT t11/step、節奏換算、模擬演示） |
 | `T11踏階復健遊戲.ino` | ESP32 FSR 踏階計數韌體（Wi-Fi 為佔位符，上傳前替換，勿提交真實密碼） |
 | `docs/程式及步驟.md` | 完整說明文件 |
 | `game/` | 舊路徑：`game/index.html` 轉址至根目錄；圖片資產暫存於此供根目錄引用 |
@@ -53,3 +54,8 @@
 ## 安全提醒
 
 踏階高度與扶手須經物理治療或護理人員評估；遊戲難度可調，避免長輩受傷。
+
+## 版本
+
+- v1.2.0：踏階計數面板整合進遊戲（抽屜）與 C 組／toolkit，APK/EXE 同步重打包，離線可玩＋模擬踏階。
+- v1.1.0：以 Muscle Training Game 為主重做，遊戲本地包入 APK/EXE。
