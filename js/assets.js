@@ -4,10 +4,10 @@
  * window.assetsReady resolves when they are loaded (or after 5 s at most).
  */
 const ASSETS = {
-  step: 'game/assets/step.png',
-  bg: 'game/assets/stage-bg.jpg',
-  stand: 'game/assets/stand.png',
-  jump: 'game/assets/jump.png'
+  step: 'assets/step.png',
+  bg: 'assets/stage-bg.jpg',
+  stand: 'assets/stand.png',
+  jump: 'assets/jump.png'
 };
 
 (function applyAssetVars() {
