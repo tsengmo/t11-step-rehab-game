@@ -10,8 +10,8 @@
 #include <Adafruit_SSD1306.h>
 
 // ===== 必改設定 =====
-const char* WIFI_SSID = "WiFi名稱";
-const char* WIFI_PASS="***";
+const char* WIFI_SSID = "YOUR_WIFI_SSID";
+const char* WIFI_PASS="YOUR_WIFI_PASSWORD";
 const char* MQTT_IP = "broker.emqx.io"; // 公開 MQTT broker，儀表板/APK/EXE 訂閱同一個；原區網 broker 為 192.168.0.100
 const int   TH_L = 2000;   // 左踏板壓力閾值(0~4095)
 const int   TH_R = 2000;   // 右踏板壓力閾值
