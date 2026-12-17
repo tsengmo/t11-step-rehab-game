@@ -28,7 +28,7 @@
 
 ## 踏階計數面板（遊戲抽屜＋dashboard.html）
 
-硬體實機：四肢各一塊雷射切割木質踏板（貓掌圖案，刻 IPITEx 2027），踏板內為鋁合金荷重元＋HX711 秤重感測模組（荷重元四線 E+/E-/A+/A- 接 HX711，模組 DT/SCK 接 ESP32 GPIO）量測力道；中央 ESP32 控制器（18650 3.7V 2600mAh 供電、電源開關、四路 LED 指示）彙整四路訊號，經 MQTT 上傳。踏階計數由 ESP32 依踏板施力偵測踏階、計數並量測間隔秒數（反應時間），每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；遊戲頁選單抽屜與 `dashboard.html` 共用 `js/step-counter.js` 同一面板訂閱顯示，含模擬四肢（左手/右手/左腳/右腳）演示（收到真實 MQTT 後自動切回真實資料，真實資料無肢體欄位）。注意韌體預設 Broker 為區網 IP，改為 `broker.emqx.io` 重新上傳後儀表板才收得到。
+硬體實機：四肢各一塊雷射切割木質踏板（貓掌圖案，刻 IPITEx 2027），踏板內為鋁合金荷重元＋HX711 秤重感測模組（荷重元四線 E+/E-/A+/A- 接 HX711，模組 DT/SCK 接 ESP32 GPIO）量測力道；中央 ESP32 控制器（18650 3.7V 2600mAh 供電、電源開關、四路 LED 指示）彙整四路訊號，經 MQTT 上傳。踏階計數由 ESP32 依踏板施力偵測踏階、計數並量測間隔秒數（反應時間），每 5 秒經 MQTT topic `t11/step` 上傳（JSON `{"steps": 總次數, "gap": 間隔秒數}`）；遊戲頁選單抽屜與 `dashboard.html` 共用 `js/step-counter.js` 同一面板訂閱顯示，含模擬四肢（左手/右手/左腳/右腳）演示（收到真實 MQTT 後自動切回真實資料，真實資料無肢體欄位）。韌體 Broker 為公開 `broker.emqx.io`，Wi-Fi 走三層配網（見下節），換 Wi-Fi 不用重燒。
 
 ### 硬體接線（HX711 荷重元踏板）
 
@@ -46,9 +46,22 @@
 | `index.html` + `css/` `js/` `assets/` `icons/` `manifest.webmanifest` `sw.js` | Muscle Training Game 本體（PWA，可離線開啟，MQTT 需網路） |
 | `dashboard.html` | HX711 踏階計數/反應時間獨立頁（即時＋模擬，與遊戲抽屜共用面板） |
 | `js/step-counter.js` | 踏階計數面板共用邏輯（MQTT t11/step、節奏換算、模擬演示） |
-| `T11踏階復健遊戲.ino` | ESP32 踏階計數韌體（感測器版本待確認，見下）（Wi-Fi 為佔位符，上傳前替換，勿提交真實密碼） |
+| `T11踏階復健遊戲.ino` | ESP32 踏階計數韌體（感測器版本待確認，見下）（Wi-Fi 三層配網，免改程式；預設清單僅 placeholder，勿提交真實密碼） |
 | `docs/程式及步驟.md` | 完整說明文件 |
 | `game/` | 舊路徑：`game/index.html` 轉址至根目錄；圖片資產暫存於此供根目錄引用 |
+
+## Wi-Fi 三層配網（免改程式換 Wi-Fi）
+
+韌體（`T11踏階復健遊戲.ino`）已套三層配網，換 Wi-Fi 不用改程式重燒：
+
+1. **記憶上次網路**：Preferences 記住上次成功連上的 Wi-Fi，開機先試連 10 秒。
+2. **預設清單**：`DEFAULT_WIFI_LIST` 逐組試連（公開版只有 placeholder `YOUR_WIFI_SSID`／`YOUR_WIFI_PASSWORD`，會自動跳過；自己燒錄版可填常用熱點，但真密碼切勿推上公開 repo）。
+3. **配網熱點**：都連不上時裝置開熱點 `T11-Setup`（密碼 `12345678`），手機連上後開 `192.168.4.1` 選網路輸密碼，成功後存入 Preferences。配網頁為繁體中文介面（WiFiManager 內建語言無中文，故以 `setTitle`＋`setCustomHeadElement` 注入 JS 翻譯按鈕／標籤／placeholder，只注入 script 不注入 style 以免覆蓋原 CSS；裝置資訊頁少數技術名詞保留英文）。
+
+- **遠端切換**：裝置已連網時，儀表板「Wi-Fi 設定」區塊經 MQTT 指令 topic `t11/step/cmd` 送 `CMD_SCAN_WIFI`（裝置以 `WIFI_LIST:` 清單回狀態 topic `t11/step`）與 `CMD_SET_WIFI:<ssid>|<password>`（試連 15 秒，成功寫入 Preferences 並回 `WIFI_SWITCH_OK:<ssid>`，失敗自動退回原 Wi-Fi 並回 `WIFI_SWITCH_FAIL`）。既有狀態 topic 與 payload 格式不變。
+- **重置配網**：長按 BOOT 鍵（GPIO0）3 秒清除配網紀錄並重啟，重新進入配網。
+- **需安裝函式庫**：Arduino Library Manager 安裝 **WiFiManager**（作者 tzapu）與 **PubSubClient**；`WiFi.h`、`Preferences.h` 為 ESP32 核心內建。
+- **注意**：配網熱點開啟期間（最長 180 秒）主迴圈暫停；遠端切換的密碼經公開 MQTT broker 傳輸，展示／家用可接受，客戶正式部署建議改私有 broker。儀表板 `dashboard.html` 內含「Wi-Fi 設定」區塊（遊戲本體不動）。
 
 ## 安全提醒
 
