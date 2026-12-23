@@ -72,3 +72,7 @@
 - v1.2.2：硬體描述修正為 HX711 荷重元踏板（無 OLED），APK/EXE 同步重打包。
 - v1.2.1：踏階計數面板整合進遊戲（抽屜）與 C 組／toolkit，APK/EXE 同步重打包，離線可玩＋模擬踏階。
 - v1.1.0：以 Muscle Training Game 為主重做，遊戲本地包入 APK/EXE。
+
+## 展示與下載
+
+- 下載最新版（APK／EXE）：https://github.com/tsengmo/t11-step-rehab-game/releases/latest
